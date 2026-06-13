@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mau Mabar Dengan Didi Rani?</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#ffb6d9;
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.container{
+    text-align:center;
+    z-index:10;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(8px);
+    padding:30px;
+    border-radius:20px;
+}
+
+h1{
+    color:#fff;
+    margin-bottom:25px;
+    text-shadow:2px 2px 5px rgba(0,0,0,0.3);
+}
+
+button{
+    border:none;
+    padding:15px 30px;
+    font-size:20px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#mau{
+    background:#d63384;
+    color:white;
+    margin-bottom:15px;
+}
+
+#mau:hover{
+    transform:scale(1.1);
+}
+
+#ogah{
+    background:black;
+    color:white;
+    position:relative;
+}
+
+#linkBtn{
+    display:none;
+    margin-top:20px;
+    background:#ff8fc7;
+    color:white;
+    text-decoration:none;
+    padding:15px 25px;
+    border-radius:15px;
+    font-size:20px;
+    display:inline-block;
+}
+
+.credit{
+    margin-top:20px;
+    color:white;
+    font-weight:bold;
+}
+
+.emoji{
+    position:absolute;
+    font-size:30px;
+    animation:float linear infinite;
+    pointer-events:none;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Mau Mabar Dengan Didi Rani? 🥰</h1>
+
+    <button id="mau">🥰 Mau Banget</button>
+    <br>
+    <button id="ogah">🗿 Ogah</button>
+
+    <br>
+
+    <a id="linkBtn"
+       href="https://www.roblox.com/share?code=12a4eb1f6b9de54b9eb6ad7471ac1eda&type=Server"
+       target="_blank">
+       💖 Join Server Roblox 💖
+    </a>
+
+    <div class="credit">
+        creat by m_didi
+    </div>
+</div>
+
+<script>
+const ogah = document.getElementById("ogah");
+const mau = document.getElementById("mau");
+const linkBtn = document.getElementById("linkBtn");
+
+function pindahTombol(){
+    const maxX = window.innerWidth - ogah.offsetWidth;
+    const maxY = window.innerHeight - ogah.offsetHeight;
+
+    ogah.style.position = "fixed";
+    ogah.style.left = Math.random() * maxX + "px";
+    ogah.style.top = Math.random() * maxY + "px";
+}
+
+ogah.addEventListener("mouseover", pindahTombol);
+ogah.addEventListener("touchstart", pindahTombol);
+
+mau.addEventListener("click", () => {
+    mau.style.display = "none";
+    ogah.style.display = "none";
+    linkBtn.style.display = "inline-block";
+});
+
+const emojis = [
+"😂","🤔","🙏🏻","🙄","😠","🗿","🥰","🗿","😱",
+"🫵🏻","😎","🙄","😱","🤔","🤭","🤏🏻",
+"🫸🏻","😠","🥲","😋","💔","🥰","🫸🏻","🤏🏻"
+];
+
+for(let i=0;i<60;i++){
+    const emoji = document.createElement("div");
+    emoji.classList.add("emoji");
+    emoji.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+
+    emoji.style.left = Math.random()*100 + "vw";
+    emoji.style.animationDuration = (5 + Math.random()*10) + "s";
+    emoji.style.animationDelay = Math.random()*5 + "s";
+
+    document.body.appendChild(emoji);
+}
+</script>
+
+</body>
+</html>
